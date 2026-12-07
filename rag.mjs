@@ -14,7 +14,7 @@ const aliases = { closes: "close", opens: "open", closing: "close", opening: "op
 function terms(text) {
   return new Set((text.toLowerCase().match(/[a-z0-9]+/g) ?? [])
     .filter(word => !stopWords.has(word))
-    .map(word => aliases[word] ?? word));
+    .map(word => Object.hasOwn(aliases, word) ? aliases[word] : word));
 }
 
 const index = passages.map(passage => ({
@@ -42,14 +42,14 @@ export function retrieve(question, limit = 3) {
       matches += 1;
     }
     return { ...passage, score, matches };
-  });
-  return ranked
-    .filter(({ matches }) => matches >= Math.ceil(query.length * 0.6))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit);
+  }).filter(({ matches }) => matches >= Math.ceil(query.length * 0.6))
+    .sort((a, b) => b.score - a.score);
+
+  const minimumScore = (ranked[0]?.score ?? 0) / 2;
+  return ranked.filter(({ score }) => score >= minimumScore).slice(0, limit);
 }
 
 export function buildPrompt(question, sources) {
-  const context = sources.map(({ title, text }) => title + ": " + text).join("\n");
-  return `Answer in one short sentence using only this context. If the context does not contain the answer, say "I don't know."\n\nContext:\n${context}\n\nQuestion: ${question}\nAnswer:`;
+  const context = sources.map(({ text }) => text).join("\n\n");
+  return "Answer the question based on the context.\n\nContext: " + context + "\n\nQuestion: " + question + "\nAnswer:";
 }
