@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrailGuide RAG</title>
+  <style>
+    :root { color-scheme: light; font: 17px/1.6 system-ui,sans-serif; color: #172b23; background: #eff3ee; }
+    body { margin: 0; }
+    header { background: #153a30; color: #fff; }
+    .wrap { max-width: 760px; margin: auto; padding: 32px 24px; }
+    h1 { font: 700 clamp(2.4rem,7vw,4.3rem)/1.04 Georgia,serif; margin: 8px 0; }
+    h2 { margin: 0 0 8px; }
+    header p { max-width: 55ch; margin: 12px 0 0; }
+    section { background: white; padding: 23px; margin: 0 0 18px; border: 1px solid #cedbd2; border-radius: 14px; }
+    label { display: block; font-weight: 700; }
+    input { min-width: 0; flex: 1 1 240px; padding: 11px 12px; border: 1px solid #778c81; border-radius: 8px; }
+    button { padding: 9px 14px; border: 1px solid #25664f; border-radius: 8px; color: #174632; background: #e8f3eb; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    input, button { font: inherit; }
+    button[type=submit] { background: #205b46; color: white; font-weight: 700; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .examples button { font-size: .84rem; }
+    .muted { color: #445e53; font-size: .88rem; }
+    .hint { margin-bottom: 0; }
+    li { margin-top: 12px; }
+    li p { margin: 3px 0 0; }
+    a { color: #205b46; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <h1>TrailGuide RAG</h1>
+    <p>Ask about a fictional trail park and inspect the passages behind the answer.</p>
+  </div></header>
+  <main class="wrap">
+    <section aria-labelledby="question-title">
+      <form id="ask">
+        <label for="question" id="question-title">Question</label>
+        <div class="row">
+          <input id="question" placeholder="When does Cedar Loop close?" maxlength="240" required>
+          <button type="submit">Ask the guide</button>
+        </div>
+        <div class="row examples" aria-label="Example questions">
+          <button type="button">When does Cedar Loop close?</button>
+          <button type="button">Where can I refill water?</button>
+          <button type="button">Who invented the telescope?</button>
+        </div>
+        <p class="muted hint">The first supported question downloads the model. Generation runs on your device.</p>
+      </form>
+    </section>
+    <section aria-labelledby="answer-title">
+      <h2 id="answer-title">Answer</h2>
+      <p id="answer" aria-live="polite">Ask a question to get started.</p>
+      <div id="status" role="status" class="muted"></div>
+    </section>
+    <section aria-labelledby="sources-title">
+      <h2 id="sources-title">Retrieved passages</h2>
+      <p class="muted" id="sources-empty">Relevant passages will appear here.</p>
+      <ol id="sources"></ol>
+    </section>
+    <footer><a href="https://github.com/Cristhian465/trailguide-rag">View source on GitHub</a></footer>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
