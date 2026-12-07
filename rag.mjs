@@ -1,5 +1,5 @@
 export const passages = [
-  { id: "hours", title: "Cedar Loop hours", text: "Cedar Loop opens at 8:00 a.m. and closes at 6:00 p.m. every day. The last entry is at 5:15 p.m." },
+  { id: "hours", title: "Cedar Loop hours", text: "Cedar Loop closes at 6:00 p.m. every day." },
   { id: "water", title: "Water refill stations", text: "Visitors can refill drinking water at the visitor center or the Pine Junction shelter. There are no refill stations beyond Pine Junction." },
   { id: "dogs", title: "Dogs on trails", text: "Dogs on a leash are allowed on Cedar Loop. Dogs are prohibited on Marsh Boardwalk because it is a wildlife refuge." },
   { id: "camping", title: "Juniper campground", text: "Overnight camping is only allowed at Juniper Campground. A reservation is required, and check-in begins at 2:00 p.m." },
